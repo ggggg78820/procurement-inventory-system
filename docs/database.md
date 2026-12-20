@@ -74,3 +74,18 @@ erDiagram
 | PENDING | 待入庫 |
 | RECEIVED | 已入庫 |
 | CANCELLED | 已取消 |
+
+## 測試資料
+
+### products
+| product_code | name | unit | stock_quantity | safety_stock | active | 測試目的 |
+|---|---|---|---|---|---|---|
+| P001 | A4 影印紙 | 箱 | 20 | 10 | TRUE | 正常商品，用來測試建立採購單、入庫、出庫 |
+| P002 | 包裝紙箱 | 個 | 5 | 15 | TRUE | 庫存 5 低於安全庫存 15，測試 BR-09 低庫存提醒 |
+| P003 | 舊款原子筆 | 支 | 0 | 30 | FALSE | 已停用商品，測試 BR-11 不能建立採購單 |
+
+### suppliers
+| supplier_code | name | contact_person | phone | active | 測試目的 |
+|---|---|---|---|---|---|
+| S001 | 範例文具有限公司 | 陳先生 | 04-00000001 | TRUE | 正常供應商，用來測試建立採購單、入庫、BR-18 |
+| S002 | 測試包材股份有限公司 | 黃先生 | 04-00000002 | FALSE | 已停用供應商，測試 BR-11 不能建立採購單 |
