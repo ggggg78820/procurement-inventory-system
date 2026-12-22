@@ -24,4 +24,25 @@ public class ProductService {
                 .orElseThrow(() -> new RuntimeException("無此ID"));
     }
 
+    public Product createProduct(Product product) {
+
+        // 第 1 步：從新商品拿出它的編號
+        String code = product.getProductCode();
+
+        // 第 2 步：拿這個編號去問倉庫管理員，有沒有重複
+        boolean exists = productRepository.existsByProductCode(code);
+
+        // 第 3 步：如果有重複，就丟出錯誤
+        if (exists) {
+            throw new RuntimeException("商品編號已存在");
+        }
+
+        // 第 4 步：安全庫存不可為負數
+        if (product.getSafetyStock() < 0) {
+            throw new RuntimeException("安全庫存量不可為負數");
+        }
+
+        return productRepository.save(product);
+    }
+
 }
