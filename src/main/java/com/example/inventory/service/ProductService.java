@@ -1,6 +1,7 @@
 package com.example.inventory.service;
 
 import com.example.inventory.entity.Product;
+import com.example.inventory.exception.ResourceNotFoundException;
 import com.example.inventory.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +22,7 @@ public class ProductService {
 
     public Product getProductById(Long id) {
         return productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("無此ID"));
+                .orElseThrow(() -> new ResourceNotFoundException("無此ID"));
     }
 
     public Product createProduct(Product product) {
