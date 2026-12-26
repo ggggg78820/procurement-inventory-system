@@ -65,4 +65,23 @@ public class ProductService {
         return productRepository.save(existing);
     }
 
+    public Product deactivateProduct(Long id) {
+
+        // 第 1 步：找出原本的商品
+        Product existing = getProductById(id);
+
+        // 第 2 步：還有庫存就不可停用（BR-17）
+        if (existing.getStockQuantity() > 0) {
+            throw new RuntimeException("商品尚有庫存，請先處理後再停用");
+        }
+
+        // TODO：STEP 7 完成後，補上待入庫採購單的檢查
+
+        // 第 3 步：改成停用
+        existing.setActive(false);
+
+        // 第 4 步：存回資料庫
+        return productRepository.save(existing);
+    }
+
 }

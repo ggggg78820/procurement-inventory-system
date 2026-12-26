@@ -3,6 +3,7 @@ package com.example.inventory.controller;
 import com.example.inventory.entity.Product;
 import com.example.inventory.service.ProductService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -40,6 +41,11 @@ public class ProductController {
     @PutMapping("/{id}")
     public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
         return productService.updateProduct(id, product);
+    }
+
+    @PatchMapping("/{id}/deactivate")
+    public Product deactivateProduct(@PathVariable Long id) {
+        return productService.deactivateProduct(id);
     }
 
 }
