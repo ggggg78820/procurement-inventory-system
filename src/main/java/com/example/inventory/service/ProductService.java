@@ -4,6 +4,7 @@ import com.example.inventory.entity.Product;
 import com.example.inventory.exception.ResourceNotFoundException;
 import com.example.inventory.repository.ProductRepository;
 import org.springframework.stereotype.Service;
+import com.example.inventory.dto.ProductCreateRequest;
 
 import java.util.List;
 
@@ -25,24 +26,22 @@ public class ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException("無此ID"));
     }
 
-    public Product createProduct(Product product) {
+    public Product createProduct(ProductCreateRequest request) {
 
-        // 第 1 步：從新商品拿出它的編號
-        String code = product.getProductCode();
-
-        // 第 2 步：拿這個編號去問倉庫管理員，有沒有重複
-        boolean exists = productRepository.existsByProductCode(code);
-
-        // 第 3 步：如果有重複，就丟出錯誤
-        if (exists) {
+        // 第 1 步：檢查商品編號有沒有重複（BR-01）
+        if (productRepository.existsByProductCode(request.getProductCode())) {
             throw new RuntimeException("商品編號已存在");
         }
 
-        // 第 4 步：安全庫存不可為負數
-        if (product.getSafetyStock() < 0) {
-            throw new RuntimeException("安全庫存量不可為負數");
-        }
+        // 第 2 步：拿一張新的庫存卡，把點菜單的內容抄過去
+        Product product = new Product();
+        product.setProductCode(request.getProductCode());
+        product.setName(request.getName());
+        product.setUnit(request.getUnit());
+        product.setSafetyStock(request.getSafetyStock());
+        product.setStockQuantity(request.getStockQuantity());
 
+        // 第 3 步：存進資料庫
         return productRepository.save(product);
     }
 
