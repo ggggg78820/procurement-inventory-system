@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.inventory.dto.ProductCreateRequest;
+import com.example.inventory.dto.ProductUpdateRequest;
 import jakarta.validation.Valid;
 
 import java.util.List;
@@ -41,8 +42,8 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
-        return productService.updateProduct(id, product);
+    public Product updateProduct(@PathVariable Long id, @Valid @RequestBody ProductUpdateRequest request) {
+        return productService.updateProduct(id, request);
     }
 
     @PatchMapping("/{id}/deactivate")

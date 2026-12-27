@@ -5,6 +5,7 @@ import com.example.inventory.exception.ResourceNotFoundException;
 import com.example.inventory.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 import com.example.inventory.dto.ProductCreateRequest;
+import com.example.inventory.dto.ProductUpdateRequest;
 
 import java.util.List;
 
@@ -45,22 +46,17 @@ public class ProductService {
         return productRepository.save(product);
     }
 
-    public Product updateProduct(Long id, Product product) {
+    public Product updateProduct(Long id, ProductUpdateRequest request) {
 
         // 第 1 步：找出原本的商品
         Product existing = getProductById(id);
 
-        // 第 2 步：安全庫存不可為負數
-        if (product.getSafetyStock() < 0) {
-            throw new RuntimeException("安全庫存量不可為負數");
-        }
+        // 第 2 步：只更新可以改的欄位
+        existing.setName(request.getName());
+        existing.setUnit(request.getUnit());
+        existing.setSafetyStock(request.getSafetyStock());
 
-        // 第 3 步：只更新可以改的欄位
-        existing.setName(product.getName());
-        existing.setUnit(product.getUnit());
-        existing.setSafetyStock(product.getSafetyStock());
-
-        // 第 4 步：存回資料庫
+        // 第 3 步：存回資料庫
         return productRepository.save(existing);
     }
 
